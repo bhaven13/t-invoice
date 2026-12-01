@@ -13,6 +13,10 @@ Create GST invoices, share PDFs, track payments and retainers, log expenses and 
 [![PWA](https://img.shields.io/badge/PWA-installable-5a0fc8?logo=pwa)](#install-on-your-phone)
 [![Material 3](https://img.shields.io/badge/design-Material%203%20Expressive-6750a4)](https://m3.material.io)
 
+### [▶ Try the live demo](https://t-invoice-demo.vercel.app)
+
+<sub>Open it on your phone. No sign-up: a fictional agency with sample data, and your changes reset on reload.</sub>
+
 <br/>
 
 <img src="docs/hero.png" alt="T-Invoice GST invoicing app: dashboard, invoice list and PDF invoice preview on iPhone" width="100%" />
@@ -65,6 +69,10 @@ Most invoicing tools are built for desktops, cost a monthly fee per user and kee
 <sub>Screenshots use the built-in demo: a fictional studio with made-up clients and numbers.</sub>
 
 ## Try the demo (no database needed)
+
+**Online:** <https://t-invoice-demo.vercel.app>. Open it on your phone and use *Add to Home Screen* to try it as an app.
+
+**Locally:**
 
 ```bash
 git clone https://github.com/bhaven13/t-invoice.git
