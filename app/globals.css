@@ -1,0 +1,251 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   MATERIAL 3 EXPRESSIVE — DESIGN TOKENS
+   Single light scheme (Google baseline blue). Every colour, type size, shape,
+   elevation and motion value in the app comes from here. Components in
+   components/m3/ consume these through Tailwind utilities (bg-primary,
+   text-title-large, rounded-xl, shadow-1 …). Do not hardcode values elsewhere.
+   ========================================================================== */
+/* static: emit every token, incl. ones only referenced from inline styles (avatar colours). */
+@theme static {
+  /* ---- Typeface: Google Sans Flex (loaded in app/layout.tsx) ---- */
+  --font-sans: var(--font-google-sans), "Google Sans", Roboto, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* ---- Colour roles ---- */
+  --color-primary: #0b57d0;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #d3e3fd;
+  --color-on-primary-container: #041e49;
+  --color-inverse-primary: #a8c7fa;
+
+  --color-secondary: #00639b;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #c2e7ff;
+  --color-on-secondary-container: #001d35;
+
+  --color-tertiary: #146c2e;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #c4eed0;
+  --color-on-tertiary-container: #072711;
+
+  --color-error: #b3261e;
+  --color-on-error: #ffffff;
+  --color-error-container: #f9dedc;
+  --color-on-error-container: #410e0b;
+
+  --color-success: #146c2e;
+  --color-on-success: #ffffff;
+  --color-success-container: #c4eed0;
+  --color-on-success-container: #072711;
+
+  --color-warning: #8f4c00;
+  --color-on-warning: #ffffff;
+  --color-warning-container: #ffdcbe;
+  --color-on-warning-container: #2e1500;
+
+  --color-surface: #f8fafd;
+  --color-surface-dim: #d8dce3;
+  --color-surface-bright: #f8fafd;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f2f5f9;
+  --color-surface-container: #edf1f6;
+  --color-surface-container-high: #e7ebf1;
+  --color-surface-container-highest: #dfe4ea;
+  --color-on-surface: #1f1f1f;
+  --color-on-surface-variant: #444746;
+  --color-outline: #747775;
+  --color-outline-variant: #c4c7c5;
+  --color-inverse-surface: #303030;
+  --color-inverse-on-surface: #f2f2f2;
+  --color-scrim: #000000;
+
+  /* Avatar / category accents (harmonised with primary). Decoration only. */
+  --color-cat-1: #dae2ff; --color-on-cat-1: #001847;
+  --color-cat-2: #e1e0ff; --color-on-cat-2: #02006d;
+  --color-cat-3: #a7f0f2; --color-on-cat-3: #002021;
+  --color-cat-4: #ffdbd1; --color-on-cat-4: #3a0a00;
+  --color-cat-5: #ffd8e7; --color-on-cat-5: #3d0026;
+  --color-cat-6: #e0e2e9; --color-on-cat-6: #181c21;
+  --color-cat-7: #b4f2cf; --color-on-cat-7: #002114;
+  --color-cat-8: #e7deff; --color-on-cat-8: #1f0060;
+
+  /* ---- Type scale (M3; *-em = emphasized) ---- */
+  --text-display-large: 3.5625rem;   --text-display-large--line-height: 4rem;     --text-display-large--letter-spacing: -0.016em;
+  --text-display-medium: 2.8125rem;  --text-display-medium--line-height: 3.25rem;
+  --text-display-small: 2.25rem;     --text-display-small--line-height: 2.75rem;
+  --text-headline-large: 2rem;       --text-headline-large--line-height: 2.5rem;
+  --text-headline-medium: 1.75rem;   --text-headline-medium--line-height: 2.25rem;
+  --text-headline-small: 1.5rem;     --text-headline-small--line-height: 2rem;
+  --text-title-large: 1.375rem;      --text-title-large--line-height: 1.75rem;
+  --text-title-medium: 1rem;         --text-title-medium--line-height: 1.5rem;    --text-title-medium--letter-spacing: 0.009em;
+  --text-title-small: 0.875rem;      --text-title-small--line-height: 1.25rem;    --text-title-small--letter-spacing: 0.007em;
+  --text-body-large: 1rem;           --text-body-large--line-height: 1.5rem;      --text-body-large--letter-spacing: 0.031em;
+  --text-body-medium: 0.875rem;      --text-body-medium--line-height: 1.25rem;    --text-body-medium--letter-spacing: 0.018em;
+  --text-body-small: 0.75rem;        --text-body-small--line-height: 1rem;        --text-body-small--letter-spacing: 0.033em;
+  --text-label-large: 0.875rem;      --text-label-large--line-height: 1.25rem;    --text-label-large--letter-spacing: 0.007em;
+  --text-label-medium: 0.75rem;      --text-label-medium--line-height: 1rem;      --text-label-medium--letter-spacing: 0.042em;
+  --text-label-small: 0.6875rem;     --text-label-small--line-height: 1rem;       --text-label-small--letter-spacing: 0.045em;
+
+  /* ---- Shape scale (M3 Expressive) ---- */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-lg-plus: 20px;
+  --radius-xl: 28px;
+  --radius-xl-plus: 32px;
+  --radius-2xl: 48px;
+
+  /* ---- Elevation ---- */
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.3), 0 1px 3px 1px rgb(0 0 0 / 0.15);
+  --shadow-2: 0 1px 2px rgb(0 0 0 / 0.3), 0 2px 6px 2px rgb(0 0 0 / 0.15);
+  --shadow-3: 0 4px 8px 3px rgb(0 0 0 / 0.15), 0 1px 3px rgb(0 0 0 / 0.3);
+  --shadow-soft: 0 1px 2px rgb(16 24 40 / 0.06), 0 2px 8px -2px rgb(16 24 40 / 0.08);
+
+  /* ---- Motion: M3 Expressive springs (CSS approximations) ---- */
+  --ease-spring-fast: linear(0, 0.08 4.2%, 0.36 10.4%, 0.75 19.5%, 0.98 28.6%, 1.04 34.6%, 1.05 40%, 1.02 52%, 1 70%, 1);
+  --ease-spring: linear(0, 0.04 3.3%, 0.17 7.6%, 0.43 14%, 0.74 22.6%, 0.95 31.6%, 1.03 39.4%, 1.04 46%, 1.02 57%, 1 76%, 1);
+  --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --ease-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --ease-emphasized-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* ---- Layout ---- */
+  --nav-bar-h: 80px;
+  --nav-rail-w: 96px;
+  --top-bar-h: 64px;
+  --breakpoint-expanded: 840px;
+}
+
+/* ==========================================================================
+   BASE
+   ========================================================================== */
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  background-color: var(--color-surface);
+}
+
+body {
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  font-family: var(--font-sans);
+  font-size: var(--text-body-large);
+  line-height: var(--text-body-large--line-height);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  /* No native rubber-band / pull-to-refresh: the app provides its own. */
+  overscroll-behavior-y: none;
+}
+
+/* Native-app touch behaviour: no link previews / text selection on controls. */
+a, button, [role="button"], [role="tab"], [role="switch"], [role="menuitem"], label {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+input, textarea, select { -webkit-user-select: text; user-select: text; }
+
+/* Inputs must stay ≥16px or iOS zooms the page on focus. */
+input, textarea, select { font-size: max(16px, 1em); }
+
+::-webkit-scrollbar { width: 0; height: 0; }
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--color-secondary);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   TYPE UTILITIES (weights per M3; *-em = expressive emphasized)
+   ========================================================================== */
+@utility type-display { font-size: var(--text-display-small); line-height: var(--text-display-small--line-height); font-weight: 450; letter-spacing: -0.01em; }
+@utility type-headline-l { font-size: var(--text-headline-large); line-height: var(--text-headline-large--line-height); font-weight: 450; }
+@utility type-headline-m { font-size: var(--text-headline-medium); line-height: var(--text-headline-medium--line-height); font-weight: 450; }
+@utility type-headline-s { font-size: var(--text-headline-small); line-height: var(--text-headline-small--line-height); font-weight: 450; }
+@utility type-headline-em { font-weight: 600; }
+@utility type-title-l { font-size: var(--text-title-large); line-height: var(--text-title-large--line-height); font-weight: 450; }
+@utility type-title-m { font-size: var(--text-title-medium); line-height: var(--text-title-medium--line-height); letter-spacing: 0.009em; font-weight: 550; }
+@utility type-title-s { font-size: var(--text-title-small); line-height: var(--text-title-small--line-height); letter-spacing: 0.007em; font-weight: 550; }
+@utility type-body-l { font-size: var(--text-body-large); line-height: var(--text-body-large--line-height); letter-spacing: 0.01em; font-weight: 400; }
+@utility type-body-m { font-size: var(--text-body-medium); line-height: var(--text-body-medium--line-height); letter-spacing: 0.012em; font-weight: 400; }
+@utility type-body-s { font-size: var(--text-body-small); line-height: var(--text-body-small--line-height); letter-spacing: 0.02em; font-weight: 400; }
+@utility type-label-l { font-size: var(--text-label-large); line-height: var(--text-label-large--line-height); letter-spacing: 0.007em; font-weight: 550; }
+@utility type-label-m { font-size: var(--text-label-medium); line-height: var(--text-label-medium--line-height); letter-spacing: 0.03em; font-weight: 550; }
+@utility type-label-s { font-size: var(--text-label-small); line-height: var(--text-label-small--line-height); letter-spacing: 0.04em; font-weight: 550; }
+@utility tnum { font-variant-numeric: tabular-nums lining-nums; }
+
+/* ==========================================================================
+   STATE LAYERS (hover 8% / focus 10% / pressed 10% of the content colour)
+   ========================================================================== */
+@utility state-layer {
+  position: relative;
+  isolation: isolate;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-color: currentColor;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 150ms var(--ease-standard);
+    z-index: -1;
+  }
+  @media (hover: hover) { &:hover::after { opacity: 0.08; } }
+  &:focus-visible::after { opacity: 0.1; }
+  &:active::after { opacity: 0.12; }
+  &:disabled::after, &[aria-disabled="true"]::after { opacity: 0; }
+}
+
+/* Expressive shape morph: pressed controls square off slightly. */
+@utility press-morph {
+  transition: border-radius 260ms var(--ease-spring-fast), transform 260ms var(--ease-spring-fast), background-color 150ms var(--ease-standard), box-shadow 150ms var(--ease-standard);
+  &:active:not(:disabled) { border-radius: var(--radius-md); }
+}
+@utility press-scale {
+  transition: transform 300ms var(--ease-spring-fast);
+  &:active:not(:disabled) { transform: scale(0.96); }
+}
+
+/* ==========================================================================
+   SKELETON + MOTION
+   ========================================================================== */
+@utility skeleton {
+  background: linear-gradient(90deg, var(--color-surface-container) 25%, var(--color-surface-container-high) 50%, var(--color-surface-container) 75%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+}
+@keyframes skeleton-shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fade-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes sheet-in { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes dialog-in { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: none; } }
+@keyframes menu-in { from { opacity: 0; transform: scale(0.94) translateY(-6px); } to { opacity: 1; transform: none; } }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes morph {
+  0%   { border-radius: 50%; transform: rotate(0deg) scale(1); }
+  25%  { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; transform: rotate(90deg) scale(0.86); }
+  50%  { border-radius: 22%; transform: rotate(180deg) scale(1); }
+  75%  { border-radius: 70% 30% 30% 70% / 60% 40% 60% 40%; transform: rotate(270deg) scale(0.86); }
+  100% { border-radius: 50%; transform: rotate(360deg) scale(1); }
+}
+
+/* Page entry is opacity-only: a transform would turn the page into the
+   containing block for position:fixed children (FAB, toolbars). */
+@utility animate-page { animation: fade-in 220ms var(--ease-standard) both; }
+@utility animate-in { animation: fade-up 420ms var(--ease-emphasized-decelerate) both; }
+@utility animate-shake { animation: shake 0.2s ease-in-out 0s 2; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

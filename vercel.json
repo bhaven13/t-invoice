@@ -1,0 +1,12 @@
+{
+    "crons": [
+        {
+            "path": "/api/cron/generate-retainer-invoices",
+            "schedule": "30 0 * * *"
+        },
+        {
+            "path": "/api/cron/keep-alive",
+            "schedule": "0 0 */5 * *"
+        }
+    ]
+}
